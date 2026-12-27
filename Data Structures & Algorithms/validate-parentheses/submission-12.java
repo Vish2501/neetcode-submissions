@@ -1,0 +1,20 @@
+class Solution {
+    public boolean isValid(String s) {
+        Map<Character,Character> par = Map.of(
+            '}','{',
+            ')','(',
+            ']','['
+        );
+        Deque<Character> st = new ArrayDeque<>();
+
+        for(int i=0; i<s.length(); i++){
+            
+            if(par.containsKey(s.charAt(i)) && par.get(s.charAt(i)) == st.peek()){
+                st.pop();
+
+            }
+        st.push(s.charAt(i));
+        }
+        return st.isEmpty();
+    }
+}

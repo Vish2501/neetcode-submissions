@@ -1,0 +1,26 @@
+class Solution {
+    private List<List<Integer>> res;
+    public List<List<Integer>> combinationSum(int[] nums, int target) {
+            res = new ArrayList<>();
+
+            List<Integer> cur = new ArrayList();
+
+            dfs(nums,cur,target,0);
+
+
+            return res;
+        
+        
+    }
+
+    public void dfs(int[] nums, List<Integer> cur,int target,int i){
+        if(target == 0){
+            res.add(new ArrayList<>(cur));
+            return;
+        }
+        cur.add(nums[i]);
+        dfs(nums,cur,target-nums[i],i);
+        dfs(nums,cur,target-nums[i],i+1);
+        return false;
+    }
+}
